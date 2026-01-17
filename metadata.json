@@ -1,7 +1,5 @@
 {
   "name": "Free QR Generator",
   "description": "Professional-grade QR and Barcode generator with intelligent input analysis and high customization.",
-  "requestFramePermissions": [
-    "camera"
-  ]
+  "requestFramePermissions": []
 }

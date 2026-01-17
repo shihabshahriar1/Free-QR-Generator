@@ -2,8 +2,23 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { QRType } from "../types";
 
-// Always use const ai = new GoogleGenAI({apiKey: process.env.API_KEY});
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Support for different environment variable injection methods
+const getApiKey = () => {
+  if (typeof process !== 'undefined' && process.env && process.env.API_KEY) {
+    return process.env.API_KEY;
+  }
+  // Vite standard
+  // @ts-ignore
+  if (import.meta.env && import.meta.env.VITE_API_KEY) {
+    // @ts-ignore
+    return import.meta.env.VITE_API_KEY;
+  }
+  // Fallback for Vercel injection
+  // @ts-ignore
+  return typeof process !== 'undefined' ? process.env?.API_KEY : '';
+};
+
+const ai = new GoogleGenAI({ apiKey: getApiKey() });
 
 export const analyzeInput = async (userInput: string): Promise<{
   detectedType: QRType;
